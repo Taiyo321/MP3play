@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>MP3再生サイト</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2em;
+      background: #222;
+      color: #eee;
+      text-align: center;
+    }
+    button {
+      font-size: 1.2em;
+      padding: 0.5em 1.5em;
+      margin: 1em;
+      cursor: pointer;
+      border-radius: 8px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    audio {
+      margin-top: 1em;
+      width: 90%;
+      max-width: 600px;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>MP3再生サイト</h1>
+
+  <!-- MP3ファイルを選択するinput -->
+  <input type="file" id="fileInput" accept="audio/mp3,audio/mpeg" />
+  <br />
+
+  <!-- 再生・一時停止ボタン -->
+  <button id="playPauseBtn" disabled>再生</button>
+
+  <!-- audio要素 -->
+  <audio id="audioPlayer" controls></audio>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const audioPlayer = document.getElementById('audioPlayer');
+
+    // ファイル選択時の処理
+    fileInput.addEventListener('change', () => {
+      const files = fileInput.files;
+      if (files.length === 0) return;
+
+      const file = files[0];
+      const url = URL.createObjectURL(file);
+      audioPlayer.src = url;
+      playPauseBtn.disabled = false;
+      playPauseBtn.textContent = '再生';
+    });
+
+    // 再生・一時停止ボタンの処理
+    playPauseBtn.addEventListener('click', () => {
+      if (audioPlayer.paused) {
+        audioPlayer.play();
+        playPauseBtn.textContent = '一時停止';
+      } else {
+        audioPlayer.pause();
+        playPauseBtn.textContent = '再生';
+      }
+    });
+
+    // 再生が終わったらボタンを戻す
+    audioPlayer.addEventListener('ended', () => {
+      playPauseBtn.textContent = '再生';
+    });
+  </script>
+</body>
+</html>
